@@ -1,0 +1,24 @@
+START TESTE
+READ        A
+READ        B
+READ        C
+LOAD        A
+MULT        C
+STORE       TEMP1
+LOAD        TEMP1
+MULT        B
+STORE       TEMP1
+LOAD        A
+MULT        B
+STORE       TEMP2
+SUB         TEMP1
+STORE       D
+WRITE       D
+STOP
+A       CONST 1
+B       CONST 5
+C       CONST 2
+D       CONST 5
+TEMP1   SPACE
+TEMP2   SPACE
+END

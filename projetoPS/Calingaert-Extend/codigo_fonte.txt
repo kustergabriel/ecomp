@@ -1,0 +1,44 @@
+       START TESTE
+*
+        MACRO
+
+        MACRO
+        MULTSC      &A, &B, &C
+        LOAD        &A
+        MULT        &B
+        STORE       &C
+        MEND
+
+        MACRO
+        DIVSC       &A, &B, &C
+        LOAD        &A
+        DIV         &B
+        STORE       &C
+        MEND
+
+        MEND
+*
+        MACRO
+&LAB    DISCR       &A, &B, &C, &D
+&LAB    MULTSC      &A, &C, TEMP1
+        MULTSC      TEMP1, &B, TEMP1
+        MULTSC      &A, &B, TEMP2
+        SUB         TEMP1
+        STORE       &D
+        MEND
+*
+        READ        A
+        READ        B
+        READ        C
+        DISCR       A, B, C, D
+        WRITE       D
+        STOP
+*
+A       CONST 1
+B       CONST 5
+C       CONST 2
+D       CONST 5
+TEMP1   SPACE
+TEMP2   SPACE
+*
+        END
